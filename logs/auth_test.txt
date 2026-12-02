@@ -1,0 +1,2 @@
+Harvester error: Authentication failed (401)
+auth exit=3
