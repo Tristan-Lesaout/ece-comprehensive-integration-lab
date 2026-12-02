@@ -13,9 +13,12 @@ python3 src/db_loader.py    # Second load: should insert 0 new records
 ```
 
 Run the four queries in `sql/analytics.sql` using SQLite or Python's sqlite3.
-Inspect `logs/forensics_report.txt`, `logs/process_evidence.txt`,
-`logs/harvester.log`, `data/clean/clean_records.jsonl`, and
-`data/quarantine/rejected.jsonl` for evidence.
+Inspect `logs/forensics_report.txt` for the verified Ubuntu measurements and
+`logs/forensics_run.txt` for the latest pipeline test. The original 401 response
+is saved in `logs/harvester_auth_failure.log`. A successful pipeline execution
+saves its actual HTTP retry and pagination evidence to `logs/harvester_success.log`.
+Also inspect `logs/process_evidence.txt`, `data/clean/clean_records.jsonl`, and
+`data/quarantine/rejected.jsonl`.
 
 The C process uses Linux `ulimit -v` and `/proc`, so Phase 1 must run on Linux
 rather than macOS Terminal. The sample outputs were obtained on Linux; results
