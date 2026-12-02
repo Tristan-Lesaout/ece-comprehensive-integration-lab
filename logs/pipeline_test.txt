@@ -1,0 +1,17 @@
+
+[1/4] C daemon and diagnostics
+
+[2/4] HTTP harvest
+Harvested 100 API events across 4 pages
+
+[3/4] Data validation
+raw_telemetry.csv: 500 read, 482 accepted, 18 rejected
+daemon_burst.csv: 200 read, 194 accepted, 6 rejected
+harvested_api.json: 100 read, 92 accepted, 8 rejected
+
+[4/4] SQLite load & audit
+Loaded 768 clean records; inserted 768 new readings
+Persisted readings: 768
+Ingestion runs: 1
+Pipeline completed successfully
+Loaded 768 clean records; inserted 0 new readings
