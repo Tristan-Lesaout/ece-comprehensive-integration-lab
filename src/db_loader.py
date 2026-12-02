@@ -9,8 +9,16 @@ from pathlib import Path
 
 def main():
     path = Path('data/clean/clean_records.jsonl')
+    quarantine_path = Path('data/quarantine/rejected.jsonl')
     if not path.exists():
         print('Missing clean input', file=sys.stderr)
+        return 1
+    try:
+        # The quality gate writes one JSONL line per rejected record.
+        with quarantine_path.open(encoding='utf-8') as rejected:
+            quarantined = sum(1 for line in rejected if line.strip())
+    except (OSError, UnicodeError) as exc:
+        print('Cannot read quarantine input:', exc, file=sys.stderr)
         return 1
     db = sqlite3.connect('data/telemetry.db', timeout=10)
     try:
@@ -34,7 +42,7 @@ def main():
           (started_at_utc,source_file,rows_read,rows_inserted,rows_quarantined,exit_status)
           VALUES (?,?,?,?,?,?)''',
           (datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), path.name,
-           len(rows), inserted, 0, 0))
+           len(rows), inserted, quarantined, 0))
         db.commit()
         print(f'Loaded {len(rows)} clean records; inserted {inserted} new readings')
         return 0
