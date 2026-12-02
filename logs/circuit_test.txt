@@ -1,0 +1,5 @@
+DATA_QUALITY_CIRCUIT_OPEN: rejection rate above 25%
+raw_telemetry.csv: 700 read, 482 accepted, 218 rejected
+daemon_burst.csv: 200 read, 194 accepted, 6 rejected
+harvested_api.json: 100 read, 92 accepted, 8 rejected
+circuit exit=5
