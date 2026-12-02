@@ -3,3 +3,36 @@ Observed process exit status: 0
 The daemon allocates 512 KB per iteration, leaking every tenth allocation.
 An exit status of 137 here may be the explicit C return 137 on malloc failure, not necessarily SIGKILL.
 See daemon.err and process_evidence.txt for observed results.
+
+=== Additional Linux Verification (Ubuntu ARM64) ===
+
+Compilation:
+gcc -Wall -Wextra -O2 src/sensor_daemon.c -o bin/sensor_daemon
+Result: Compilation successful.
+
+Memory containment:
+ulimit -v 16384
+Virtual-memory limit: 16 MB
+
+Process diagnostics from /proc/7316/status:
+Name: sensor_daemon
+VmPeak: 4700 kB
+VmSize: 4184 kB
+VmRSS: 3004 kB
+
+Open file descriptors:
+/dev/pts/0
+logs/daemon_diagnostic2.out
+logs/daemon_diagnostic2.err
+data/raw/daemon_diagnostic2.csv
+
+Final exit code: 0
+
+Conclusion:
+The C program compiled and completed successfully under
+the 16 MB virtual-memory limit. No malloc failure or
+out-of-memory termination occurred during this test.
+
+The /proc measurements were captured while the program
+was running and are not necessarily its final peak usage.
+The expected exit code 137 was not observed.
