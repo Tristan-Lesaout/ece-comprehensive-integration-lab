@@ -1,0 +1,1 @@
+page=1 http=401 headers={'Server': 'BaseHTTP/0.6 Python/3.13.5', 'Date': 'Wed, 02 Dec 2026 08:32:45 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '71', 'WWW-Authenticate': 'Bearer realm="b1-telemetry"'} raw_byte_offset=71
