@@ -25,7 +25,7 @@ set -e
   echo 'The daemon allocates 512 KB per iteration, leaking every tenth allocation.';
   echo 'An exit status of 137 here may be the explicit C return 137 on malloc failure, not necessarily SIGKILL.';
   echo 'See daemon.err and process_evidence.txt for observed results.';
-} >logs/forensics_report.txt
+} >logs/forensics_run.txt
 if [[ "$daemon_status" != 0 && "$daemon_status" != 137 ]]; then exit "$daemon_status"; fi
 
 printf '\n[2/4] HTTP harvest\n'
@@ -34,6 +34,8 @@ server_pid=$!
 trap 'kill "$server_pid" 2>/dev/null || true' EXIT
 sleep 0.6
 python3 src/api_harvester.py
+# Save the successful run's actual HTTP responses separately from auth-test evidence.
+cp logs/harvester.log logs/harvester_success.log
 kill "$server_pid" 2>/dev/null || true
 wait "$server_pid" 2>/dev/null || true
 trap - EXIT
