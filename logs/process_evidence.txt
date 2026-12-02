@@ -1,0 +1,40 @@
+PID 928
+Name:	sensor_daemon
+VmPeak:	    3080 kB
+VmSize:	    3080 kB
+VmRSS:	    1160 kB
+total 0
+lr-x------ 1 root root 64 Dec  2 08:32 0 -> /dev/null
+l-wx------ 1 root root 64 Dec  2 08:32 1 -> /mnt/data/b1_lab/logs/daemon.out
+l-wx------ 1 root root 64 Dec  2 08:32 2 -> /mnt/data/b1_lab/logs/daemon.err
+l-wx------ 1 root root 64 Dec  2 08:32 3 -> /mnt/data/b1_lab/data/raw/daemon_burst.csv
+PID 928
+Name:	sensor_daemon
+VmPeak:	    3596 kB
+VmSize:	    3596 kB
+VmRSS:	    1752 kB
+total 0
+lr-x------ 1 root root 64 Dec  2 08:32 0 -> /dev/null
+l-wx------ 1 root root 64 Dec  2 08:32 1 -> /mnt/data/b1_lab/logs/daemon.out
+l-wx------ 1 root root 64 Dec  2 08:32 2 -> /mnt/data/b1_lab/logs/daemon.err
+l-wx------ 1 root root 64 Dec  2 08:32 3 -> /mnt/data/b1_lab/data/raw/daemon_burst.csv
+PID 928
+Name:	sensor_daemon
+VmPeak:	    3596 kB
+VmSize:	    3596 kB
+VmRSS:	    1752 kB
+total 0
+lr-x------ 1 root root 64 Dec  2 08:32 0 -> /dev/null
+l-wx------ 1 root root 64 Dec  2 08:32 1 -> /mnt/data/b1_lab/logs/daemon.out
+l-wx------ 1 root root 64 Dec  2 08:32 2 -> /mnt/data/b1_lab/logs/daemon.err
+l-wx------ 1 root root 64 Dec  2 08:32 3 -> /mnt/data/b1_lab/data/raw/daemon_burst.csv
+PID 928
+Name:	sensor_daemon
+VmPeak:	    3596 kB
+VmSize:	    3596 kB
+VmRSS:	    1752 kB
+total 0
+lr-x------ 1 root root 64 Dec  2 08:32 0 -> /dev/null
+l-wx------ 1 root root 64 Dec  2 08:32 1 -> /mnt/data/b1_lab/logs/daemon.out
+l-wx------ 1 root root 64 Dec  2 08:32 2 -> /mnt/data/b1_lab/logs/daemon.err
+l-wx------ 1 root root 64 Dec  2 08:32 3 -> /mnt/data/b1_lab/data/raw/daemon_burst.csv

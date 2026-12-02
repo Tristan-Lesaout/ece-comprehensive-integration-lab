@@ -1,0 +1,5 @@
+Executed C daemon with virtual memory limit 16384 KB
+Observed process exit status: 0
+The daemon allocates 512 KB per iteration, leaking every tenth allocation.
+An exit status of 137 here may be the explicit C return 137 on malloc failure, not necessarily SIGKILL.
+See daemon.err and process_evidence.txt for observed results.
